@@ -1,0 +1,57 @@
+The Characteristic Polynomial of a Modular Shift
+Angel Jimenez and Chris Kiser
+American Mathematical Monthly problem 12512, proposed by Karen Keryan
+
+The formal result
+
+ModularShift.charpoly_shift in Shift.lean states a polynomial identity over
+any nontrivial commutative ring. For every pair of integers 1 <= k <= n,
+write n = m k + r with 0 <= r < k. The matrix has a one exactly when
+j = i + 1 modulo k. Its characteristic polynomial is
+
+    X^(n-k) (X^k - (m+1)^r m^(k-r)).
+
+The indices run from 0 through n-1. Translating the row and column indices
+together preserves the defining congruence. The proof factors the matrix
+through the k residue classes. A block determinant identity transfers the
+calculation to a weighted cycle. Only the identity permutation and the full
+cycle can contribute for k >= 2. The proof treats k = 1 separately.
+
+Archived Lean verification
+
+The original Lean 4.19.0 and Mathlib v4.19.0 verification recorded
+
+'ModularShift.charpoly_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The current source is byte-for-byte identical to the verified file. The
+current workspace has a partial Mathlib build missing matrix modules, so
+the Lean result above is from the original run. The source comparison and
+the independent finite checks below were rerun for this edition.
+
+Independent checks for this edition
+
+Shift.lean  SHA-256 e164f961bff4f7218e4331d9191f8372bbe21309eec61ad385309f0a06c42c08
+Matches the source in the original verification manifest.
+PASS. Compared 300 characteristic polynomials for 1 <= k <= n <= 24.
+PASS. 5200 exact determinants matched at n+1 distinct integer points per pair.
+
+The script forms xI-A directly and evaluates the determinant by exact
+fraction-free elimination at x = n+1, ..., 2n+1. Each side is a polynomial
+of degree at most n. Agreement at these n+1 distinct points suffices for
+that pair over the integers. These finite checks do not prove the general
+result. Neither verification establishes historical priority.
+
+Reproduce
+
+In the extracted Lean archive with Lean 4.19.0 and Mathlib v4.19.0
+available on LEAN_PATH, run
+
+    lean -j1 -DwarningAsError=true Shift.lean
+
+For a project with its pinned Lake dependencies already available, use
+
+    lake env lean -j1 -DwarningAsError=true Shift.lean
+
+For the independent checks, use Python 3 with assertions enabled.
+
+    python3 -B check.py

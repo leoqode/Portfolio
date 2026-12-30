@@ -11,6 +11,9 @@ dist
 dist-ssr
 *.local
 
+# Assembled from the checked-in media parts by tools/film.mjs
+/public/math/cubes/demo.mp4
+
 # Editor directories and files
 config.ts
 .env

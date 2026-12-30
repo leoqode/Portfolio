@@ -1,13 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your New Intern's Portfolio</title>
-    <link rel="icon" type="image/jpg" href="/assets/blacktree.png" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Leonardo Jimenez, software engineer working on DNS at AWS and founder of Context. Math notes and projects.">
+    <title>Leonardo Jimenez</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="/horizon.webp" as="image">
+    <link rel="stylesheet" href="/src/App.css">
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script> 
+    <main id="top">
+      <section id="sky" aria-label="Interactive black hole">
+        <header class="opening">
+          <h1 aria-label="Leonardo Jimenez">Leonardo J<span class="tally"><span>i</span></span>menez</h1>
+          <p>Interested in math. Currently at AWS.</p>
+        </header>
+        <div id="simulation"></div>
+        <noscript><p><a href="#profile">About me ↓</a></p></noscript>
+      </section>
+      <article id="profile" aria-label="About Leonardo Jimenez" tabindex="-1">
+        <div class="profile-layout">
+          <div class="paper">
+            <div class="introduction">
+              <header>
+                <h2>Leonardo Jimenez</h2>
+                <span>(<a href="https://github.com/leoqode">GitHub</a>, <a href="https://www.linkedin.com/in/leonardojim/">LinkedIn</a>)</span>
+              </header>
+              <p class="bio">I’m an engineer at AWS, where I own a DNS project.<br>Grew Context to 5,000+ users, reaching over 300,000 people.<br>CS and math, Texas State.</p>
+            </div>
+
+            <figure class="drawing" aria-label="Three studies for the cube problem">
+              <div class="landscape" aria-hidden="true"></div>
+              <div class="traces" aria-hidden="true"></div>
+              <div class="solid" role="img" aria-label="A figure looks up at the 121 cubes of the side-nine construction."></div>
+              <div class="layers" role="img" aria-label="The five layers of the side-five solid, containing 9, 7, 5, 7 and 9 cubes."></div>
+              <button type="button" class="density" id="density-open" aria-haspopup="dialog" aria-controls="density-reader" aria-label="Open my handwritten density map construction">
+                <span aria-hidden="true"><img src="/math/cubes/sketch-6.jpg" width="1752" height="2048" alt=""></span>
+              </button>
+              <figcaption class="inscription">I find beauty in patterns</figcaption>
+            </figure>
+
+            <section aria-labelledby="math">
+              <h3 id="math">Papers</h3>
+              <ol>
+                <li id="cubes">
+                  <a href="/math/cubes/paper.pdf">Four pyramids and three square shadows</a>
+                  <p class="links" aria-label="AMM 12439 resources">
+                    <a href="/math/cubes/paper.pdf">PDF</a>
+                    <a href="/math/cubes/demo.mp4">Demo</a>
+                    <a href="/math/cubes/latex.zip" download="Four-pyramids-LaTeX.zip">LaTeX</a>
+                    <a href="/math/cubes/lean.zip" download="Four-pyramids-Lean.zip">Lean</a>
+                    <a href="/math/cubes/verification.txt">Proof verification</a>
+                  </p>
+                  <details class="journal">
+                    <summary>AMM 12439 · Solution by O. P. Lossers</summary>
+                    <p><a href="/math/cubes/byline.png">O. P. Lossers (p. 829)</a> wrote the published solution. Page 831 also names K. Gatesman, R. Stong and the proposer, Haoran Chen. The Texas State group is not listed.</p>
+                    <a class="excerpt" href="/math/cubes/credit.png" aria-label="Enlarge the published solver list on page 831">
+                      <img src="/math/cubes/credit.png" width="808" height="84" alt="Also solved by K. Gatesman, R. Stong, and the proposer.">
+                    </a>
+                    <cite>The American Mathematical Monthly</cite> 132 (8), October 2025, pp. 829–831.
+                    <a class="doi" href="https://doi.org/10.1080/00029890.2025.2532298">doi.org/10.1080/00029890.2025.2532298</a>
+                  </details>
+                </li>
+                <li id="shift">
+                  <a href="/math/shift/paper.pdf">The characteristic polynomial of a modular shift</a> (with Chris Kiser)
+                  <p class="links" aria-label="AMM 12512 resources">
+                    <a href="/math/shift/paper.pdf">PDF</a>
+                    <a href="/math/shift/demo.mp4">Demo</a>
+                    <a href="/math/shift/latex.zip" download="Modular-shift-LaTeX.zip">LaTeX</a>
+                    <a href="/math/shift/lean.zip" download="Modular-shift-Lean.zip">Lean</a>
+                    <a href="/math/shift/verification.txt">Proof verification</a>
+                  </p>
+                  <details class="journal">
+                    <summary>AMM 12512 · Texas State solver credit, p. 896</summary>
+                    <p><a href="/math/shift/byline.png">Zixuan Wang (p. 895)</a> wrote the published solution. Page 896 lists <strong>Texas State University Problem Solvers</strong> under “Also solved by.”</p>
+                    <a class="excerpt" href="/math/shift/credit.png" aria-label="Enlarge the published solver list on page 896">
+                      <img src="/math/shift/credit.png" width="1488" height="220" alt="The third line of the also-solved-by list names Texas State University Problem Solvers.">
+                    </a>
+                    <cite>The American Mathematical Monthly</cite> 133 (9), November 2026, pp. 895–896.
+                    <a class="doi" href="https://doi.org/10.1080/00029890.2026.2713943">doi.org/10.1080/00029890.2026.2713943</a>
+                  </details>
+                </li>
+              </ol>
+            </section>
+
+            <section class="awards" aria-labelledby="awards">
+              <h3 id="awards">Hackathons</h3>
+              <p class="aside"><em>I’m proudest when people bear the fruits of my build.</em></p>
+              <p>Y Combinator hackathon winner (RAG track) <time datetime="2025-05">May 2025</time></p>
+              <p>xAI (now SpaceXSI) hackathon winner</p>
+              <p>JPMorgan Chase hackathon winner <time datetime="2024-10">Oct 2024</time></p>
+              <p>ACC x UT hackathon winner <time datetime="2023-05">May 2023</time></p>
+            </section>
+          </div>
+        </div>
+      </article>
+    </main>
+    <dialog id="density-reader" aria-labelledby="reader-title">
+      <header class="reader-bar">
+        <h2 id="reader-title">Density maps · Notebook</h2>
+        <button type="button" id="reader-rule" aria-controls="reader-page" aria-pressed="true">Rule</button>
+        <button type="button" id="reader-maps" aria-controls="reader-grids" aria-pressed="false">Maps</button>
+        <button type="button" id="reader-zoom" aria-controls="reader-page reader-grids">Zoom in</button>
+        <button type="button" id="reader-close" autofocus>Close</button>
+      </header>
+      <div class="reader-scroll" tabindex="0" role="region" aria-label="Original notebook pages" aria-live="polite">
+        <img id="reader-page" src="/math/cubes/sketch-6.jpg" width="1752" height="2048" alt="Notebook page 6. Handwritten density map construction. Move the corners outward and add one, flip the inner segments of the X, keep n at the center and fill the other squares with ones. The lower-left 9 by 9 sketch points to the previous odd layers, 1, 3, 5 and 7.">
+        <img id="reader-grids" src="/math/cubes/sketch-5.jpg" width="1865" height="2178" alt="Notebook page 5. Handwritten xy density maps for sides 1, 3, 5, 7, 9 and 11. In the 9 by 9 grid, the upper-left diagonal reads 4, 2, 1, 3 on the way to the center, 9." hidden>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

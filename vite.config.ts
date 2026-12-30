@@ -1,28 +1,39 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import dotenv from 'dotenv';
-import path from 'path';
-
-dotenv.config({ path: path.resolve(__dirname, '.env') });
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [react()],
-  base: '/',  
-  define: {
-    'import.meta.env.VITE_API_KEY': JSON.stringify(process.env.VITE_API_KEY)
-  },
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
+  base: './',
+  plugins: [
+    react(),
+    {
+      name: 'production-html',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          // Vite rebases asset URLs but leaves ordinary download and journal links as written.
+          const relativeLinks = html.replaceAll('href="/math/', 'href="./math/')
+          const policy =
+            "default-src 'self'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:"
+          return relativeLinks.replace(
+            '<head>',
+            `<head>\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`,
+          )
+        },
+      },
     },
-  },
+  ],
   build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
-    rollupOptions: {
+    assetsInlineLimit: 0,
+    rolldownOptions: {
       output: {
-        manualChunks: undefined,
+        codeSplitting: {
+          groups: [
+            { name: 'three-core', test: /three\.core\.js$/ },
+            { name: 'three-renderer', test: /three\.module\.js$/ },
+          ],
+        },
       },
     },
   },
-});
+})

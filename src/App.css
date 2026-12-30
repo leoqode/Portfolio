@@ -1,33 +1,472 @@
-* {
-  font-family: "Adamina";
-}
+@import "./inscription.css";
 
-.app {
-  position: relative;
-  width: 100%;
-  min-height: 200vh;
+:root {
+  color-scheme: dark;
+  font:
+    18px / 1.45 "Times New Roman",
+    Times,
+    serif;
+  color: #eee;
+  background: #000;
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  scroll-snap-type: y proximity;
 }
-
-.background {
-  position: fixed;
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 1px solid white;
+  outline-offset: 4px;
+}
+#sky {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+  height: 100dvh;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
 }
-
-.content {
+.opening {
   position: relative;
+  top: max(5.5svh, env(safe-area-inset-top));
+  color: #f5f3ef;
+  pointer-events: none;
+  opacity: var(--intro, 1);
   z-index: 1;
 }
+h1 {
+  font-size: clamp(30px, min(10vw, 7.4svh), 80px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -.042em;
+}
+.opening p {
+  margin-top: clamp(4px, .85svh, 12px);
+  font-size: clamp(15px, 2.05svh, 21px);
+  line-height: 1.25;
+  color: #ccc9c4;
+}
+/* Replace the dot with a pen stroke while keeping the actual letter selectable. */
+.tally, .tally span {
+  display: inline-block;
+  position: relative;
+}
+.tally span {
+  clip-path: inset(34% 0 0 0);
+}
+.tally::before {
+  content: "";
+  position: absolute;
+  left: .15em;
+  top: .085em;
+  width: .058em;
+  height: .195em;
+  transform: rotate(29deg);
+  clip-path: polygon(26% 0, 100% 0, 58% 100%, 0 97%);
+  background: currentColor;
+}
+@media (max-height: 480px) {
+  .opening { top: max(2.5svh, env(safe-area-inset-top)) }
+  .opening p { font-size: 14px; margin-top: 2px }
+}
+#simulation {
+  position: absolute;
+  inset: 0;
+  background: center / min(130vw, 132svh) auto no-repeat url(/horizon.webp);
+}
+.live #simulation {
+  background: none;
+}
+#profile {
+  position: relative;
+  isolation: isolate;
+  margin: 160svh auto 0;
+  outline: none;
+  overflow: clip;
+  background: #000;
+  color: #e5e1d9;
+  font-family: inherit;
+  font-size: clamp(17px, min(1.4vw, 2.55dvh), 20px);
+  line-height: 1.36;
+}
+.profile-layout {
+  min-height: 100dvh;
+  max-width: 1810px;
+  margin: auto;
+  position: relative;
+  box-sizing: border-box;
+  padding: clamp(14px, 2.7dvh, 36px) 0;
+  display: flex;
+  align-items: center;
+  /* Masked artwork extends beyond the page. Only text creates scroll range. */
+  overflow: clip;
+}
+.paper { margin-left: 6.5%; width: 46%; max-width: 37em }
+.links a { white-space:nowrap }
+#profile a, .journal summary {
+  color: #eeeae1;
+  text-decoration-line: underline;
+  text-decoration-color: #aaa59b99;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+}
+#profile :focus-visible { outline: 2px solid #f1dfbd; outline-offset: 5px }
+.paper header { display:flex; align-items:baseline; gap:.3em .7em; flex-wrap:wrap; margin-bottom:.62em }
+.paper :where(header) span { font-size:.9em }
+h2, h3 { line-height:1.15; margin:0; font-weight:400; letter-spacing:-.02em }
+.paper :is(h2, h3) { font-weight:bold; letter-spacing:normal; color:#f4f1ea }
+.paper h2 { font-size:1.8em }
+.bio { color:#dbd8d2 }
+.paper h3 { font-size:1.17em; margin:1.16em 0 .46em }
+.paper ol { margin:0; padding:0 0 0 1.32em }
+.paper li { padding-left:.14em }
+.paper li::marker { color:#9c978e }
+.paper li + li { margin-top:.9em }
+.links { display:flex; flex-wrap:wrap; margin-top:.18em; font-size:.9em; gap:.3em .9em }
+#profile :is(.links, header) a { color:#c7c7c5 }
+.journal { margin-top:.3em; font-size:.9em; line-height:1.4; color:#c6c1b9 }
+.journal summary {
+  color:#d7bf9e;
+  cursor:pointer;
+  width:fit-content;
+  text-decoration:none;
+}
+.journal summary::marker { font-size:.77em }
+#profile a:hover, .journal summary:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+.journal summary:hover { text-decoration:underline }
+.journal p { margin-top:.62em; max-width:36em }
+.journal strong { font-weight:normal; color:#f6f3ea }
+.excerpt { display:block; max-width:37em; width:fit-content; margin:.66em 0; cursor:zoom-in }
+.excerpt img { display:block; width:100%; height:auto }
+#cubes .excerpt { max-width:22em }
+.doi { display:block; width:fit-content; overflow-wrap:anywhere }
+.awards .aside {
+  margin:0 0 .7em;
+  color:#c9c5bf;
+  font-style:italic;
+  text-wrap:pretty;
+}
+.awards p:not(.aside) { display:flex; align-items:baseline; justify-content:space-between; max-width:26em; gap:1em }
+.awards p:not(.aside) + p { margin-top:.18em }
+.awards time { color:#b7b3ac; font-size:.9em; white-space:nowrap; font-variant-numeric:tabular-nums }
 
-body, html {
-  height: 100%;
-  padding: 0;
-  margin: 0 auto;
+/* Open space separates the proofs. Only the two small studies have paper. */
+.drawing {
+  position:absolute;
+  right:0;
+  z-index:0;
+  top:min(50%, max(18em, 50svh));
+  transform:translateY(-50%);
+  width:min(48.5%, 104svh);
+  aspect-ratio:1;
+  margin:0;
+  pointer-events:none;
+  isolation:isolate;
+}
+.drawing > div { position:absolute; background-repeat:no-repeat }
+.landscape {
+  inset:-16% -1% -18% -16%;
+  background:url('/illustration/field.png') center bottom / 100% 100%;
+  filter:grayscale(1) invert(1) contrast(1.26) brightness(.94) sepia(.13);
+  mask-image:linear-gradient(transparent 58%, black 68% 86%, transparent 99%),
+             linear-gradient(90deg, transparent 4%, black 39% 94%, transparent 100%);
+  mask-composite:intersect;
+}
+.traces {
+  inset:-4% -6% -4% -6%;
+  background:url('/illustration/traces.svg') center / contain;
+  mask-image:radial-gradient(ellipse 53% 55% at 51% 43%, #000 65%, transparent 99%);
+}
+.solid {
+  width:87%;
+  left:9%;
+  top:-2%;
+  aspect-ratio:2/3;
+  background:url('/illustration/nine.svg') center / contain;
+  filter:grayscale(.77) sepia(.24) brightness(1.04);
+}
+.layers, .density > span {
+  background-color:#e5dcc7;
+  background-image:var(--study), url('/illustration/fibers.svg');
+  background-size:93% auto, 176px;
+  background-position:center;
+  background-repeat:no-repeat, repeat;
+  mask:var(--edge) center / 100% 100% no-repeat;
+  filter:grayscale(.52);
+}
+.layers {
+  --study:url('/illustration/layers.svg');
+  --edge:url('/illustration/back.svg');
+  width:33%;
+  aspect-ratio:3.74;
+  right:3%;
+  top:7%;
+  transform:perspective(580px) rotate(-13deg) rotateY(-29deg) rotateX(24deg);
+}
+.density > span {
+  position:absolute;
+  inset:0;
+  background-image:url('/illustration/fibers.svg');
+  background-repeat:repeat;
+  background-size:176px;
+  overflow:hidden;
+  pointer-events:none;
+  transition:filter .22s;
+}
+/* Frame the original 9 × 9 drawing at lower left on notebook page 6.
+   The full-page reader displays the uncropped, unfiltered source. */
+.density img {
+  position:absolute;
+  width:234%;
+  height:auto;
+  left:-9%;
+  top:-174%;
+  mix-blend-mode:multiply;
+  filter:brightness(.596) contrast(5);
+}
+.density:hover > span, .density:focus-visible > span { filter:grayscale(.24) brightness(1.08) }
+.density {
+  position:absolute;
+  appearance:none;
+  pointer-events:auto;
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  cursor:zoom-in;
+  min-width:44px;
+  min-height:44px;
+  --edge:url('/illustration/leaf.svg');
+  width:21.5%;
+  aspect-ratio:1.04;
+  bottom:14%;
+  left:5%;
+  transform:perspective(620px) rotate(-16deg) rotateY(24deg) rotateX(17deg);
+}
+@media (min-width: 1480px) {
+  .paper { margin-left:7.5% }
+  .drawing { min-width:41%; right:1% }
+}
+@media (min-width: 821px) and (max-width: 1100px) {
+  .paper { margin-left:5%;width:49% }
+  .drawing { width:46% }
+  .links { gap:.38em .81em; font-size:.88em }
+}
+@media (max-width: 820px) {
+  /* The illustration and introduction share a row. The taller one sets
+     its height, so a wrapped bio or caption can never run into a paper. */
+  .profile-layout { padding-block:16px }
+  .paper { display:grid; grid-template-columns:minmax(0,1fr); margin:auto; width:86%; max-width:36em }
+  .introduction, .drawing { grid-area:1 / 1 }
+  .drawing {
+    position:relative;
+    place-self:start end;
+    width:min(46vw,310px);
+    top:auto;
+    transform:none;
+    right:-7vw;
+  }
+  .paper header { display:block; max-width:60%; margin-bottom:1.05em }
+  .paper header span { display:block; margin-top:.48em }
+  .bio { width:54%; text-wrap:pretty }
+  .density { left:9% }
+  #math { margin-top:.9em }
+  .awards { font-size:.98em }
+  .links { font-size:.89em }
+  .journal { font-size:.89em }
+}
+@media (max-width: 570px) {
+  .paper { width:89% }
+  .paper header { max-width:none; margin-bottom:.82em }
+  .bio { width:52% }
+  .density { left:12%; bottom:11% }
+  .drawing { width:min(51vw,254px); margin-top:3.3em; right:-7.3vw }
+  .links { gap:.27em .7em }
+  #profile .links a { padding-block:.16em }
+  .paper ol { padding-left:1.1em }
+  #profile .journal summary { padding-block:.2em; text-wrap:pretty }
+  .paper li { padding-left:0 }
+  .journal { margin-top:.28em }
+  .awards p:not(.aside) { gap:.6em }
+}
+@media (max-width: 380px) {
+  .links { font-size:.83em; gap:.28em .6em }
+  .bio { font-size:.94em }
+}
+@media screen and (max-height: 785px) and (max-width: 820px),
+       screen and (max-height: 685px) {
+  #profile { font-size:16px; line-height:1.3 }
+  .profile-layout { padding-block:16px }
+  .paper header { margin-bottom:.6em }
+  .paper h3 { margin:.92em 0 .38em }
+  .paper li + li { margin-top:.72em }
+  .awards .aside { margin-bottom:.5em }
+}
+@media screen and (max-height: 710px) and (max-width: 430px) {
+  .drawing { width:46vw; margin-top:3.15em; right:-5.5vw }
+}
+@media screen and (max-width: 360px),
+       screen and (max-width: 380px) and (max-height: 710px) {
+  .profile-layout { padding-block:12px }
+  .paper { width:93% }
+  .paper header span { margin-top:.24em }
+  .bio { width:54% }
+  .drawing { right:-3.5vw }
+  .journal { font-size:.86em }
+  .awards { font-size:.92em }
+  #math { margin-top:.66em }
+}
+@media print {
+  #sky, .drawing { display:none }
+  #profile { margin:0; background:white; color:black; opacity:1; font-size:12pt }
+  #profile .paper :is(a, h2, h3, .bio, .aside, .journal, summary, strong, time, span) { color:black }
+  .profile-layout { display:block; padding:0; min-height:0; overflow:visible }
+  .paper { display:block; width:100%; max-width:none; margin:0 }
+  .journal { break-inside:avoid }
 }
 
-body {
-  background-color: #afcaad;
+
+/* The last viewport is a physical stop, even during a high-speed flick.
+   Short screens and expanded citations can scroll inside it once landed. */
+@media screen {
+  #profile {
+    height: 100dvh;
+    scroll-snap-align: start;
+    overflow: hidden auto;
+  }
+  #sky.live + #profile:not(.landed) { overflow: hidden }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Reset an expanded article only once it has moved out of sight. */
+  #sky.live:not(.crossed) + #profile { opacity: 0; overflow: clip }
+  #sky.live:not(.crossed) + #profile,
+  #sky.live:not(.crossed) + #profile .density { pointer-events: none }
+}
+#sky.dark {
+  opacity: 0;
+  pointer-events: none;
+}
+#sky.static {
+  position: relative;
+}
+#sky.static + #profile {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  #sky {
+    position: relative;
+  }
+  #sky + #profile {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+/* Original, full-resolution notebook scans. */
+html:has(#density-reader[open]) { overflow:hidden }
+#density-reader {
+  position:fixed;
+  inset:0;
+  margin:0;
+  padding:0;
+  border:0;
+  width:100%;
+  max-width:none;
+  height:100dvh;
+  max-height:none;
+  background:transparent;
+  color:#e5e1d9;
+  font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+#density-reader[open] { display:grid; grid-template-rows:auto minmax(0,1fr) }
+#density-reader::backdrop { background:rgb(0 0 0 / .96) }
+@media (prefers-reduced-motion: no-preference) {
+  #density-reader[open]::backdrop { animation:dim-paper .32s ease-out }
+  @keyframes dim-paper { from { background:transparent } }
+}
+.reader-bar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(6px,env(safe-area-inset-top)) clamp(8px,3vw,54px) 6px;
+  gap:clamp(4px,1.28vw,20px);
+  font-size:17px;
+}
+.reader-bar h2 {
+  margin-right:auto;
+  color:inherit;
+  font-size:1.05em;
+  letter-spacing:-.01em;
+  font-style:italic;
+}
+.reader-bar button {
+  font:inherit;
+  color:inherit;
+  border:none;
+  padding:0 .48em;
+  min-height:44px;
+  line-height:44px;
+  background:none;
+  cursor:pointer;
+  white-space:nowrap;
+  text-underline-offset:.25em;
+  text-decoration:underline 1px #77736c;
+}
+.reader-bar button:hover { color:white; text-decoration-color:currentColor }
+.reader-bar button[aria-pressed="false"] { text-decoration:none; color:#bcb7ad }
+.reader-bar button[aria-pressed="true"] { text-decoration-color:currentColor }
+#reader-close { margin-left:.6em }
+#reader-close::after { content:" ×"; color:#cab794 }
+.reader-scroll {
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:0 12px max(16px,env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  container-type:size;
+}
+.reader-scroll:focus-visible { outline-offset:-3px; outline-color:#a69b82 }
+.reader-scroll > :not([hidden]) {
+  display:block;
+  flex:none;
+  margin:auto;
+}
+#reader-page { width:min(100%, calc(100cqh * 1752 / 2048)) }
+#reader-grids { width:min(100%, calc(100cqh * 1865 / 2178)) }
+.reader-scroll img { height:auto }
+.is-zoomed :is(#reader-page, #reader-grids) { width:clamp(920px, 100vw, 1752px) }
+@media (max-width:760px) {
+  .reader-bar { gap:1vw; font-size:16px }
+  .reader-bar h2 {
+    position:absolute;
+    clip-path:inset(50%);
+    width:1px;
+    height:1px;
+    overflow:hidden;
+  }
+  .reader-scroll { padding-inline:6px }
+  .reader-bar button { min-width:44px; text-align:center }
+  #reader-close { margin-left:auto }
 }
